@@ -1,0 +1,242 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bejeweled Boutique</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Georgia',serif}
+body{background:#fff;color:#111}
+
+/* NAVBAR */
+nav{background:#000;padding:1.5rem 5%;box-shadow:0 4px 20px rgba(212,175,55,.3)}
+nav .container{max-width:1200px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.logo{color:#d4af37;font-size:1.8rem;text-decoration:none}
+nav ul{list-style:none;display:flex;gap:2rem}
+nav ul li a{color:#fff;text-decoration:none}
+nav ul li a:hover{color:#d4af37}
+.cart-badge{background:#d4af37;color:#000;border-radius:50%;padding:2px 7px;font-size:.8rem}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#000,#d4af37);padding:6rem 5%;text-align:center}
+.hero h1{color:#d4af37;font-size:3rem}
+.hero p{color:#fff;margin-top:1rem}
+
+/* SEARCH */
+.search-bar{max-width:500px;margin:2rem auto}
+.search-bar input{width:100%;padding:.9rem 1.2rem;border-radius:30px;border:2px solid #d4af37}
+
+/* PRODUCTS */
+.products-section{max-width:1200px;margin:auto;padding:3rem 5%}
+.section-title{text-align:center;font-size:2.5rem;color:#d4af37;margin-bottom:2rem}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem}
+.product-card{background:#fff;border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,.15);overflow:hidden}
+.product-card:hover{transform:translateY(-8px)}
+.product-image{height:260px}
+.product-image img{width:100%;height:100%;object-fit:cover}
+.product-info{padding:1.5rem}
+.product-price{color:#d4af37;font-size:1.4rem;margin:.7rem 0}
+.add-btn{width:100%;padding:.7rem;border:none;border-radius:25px;background:#d4af37;cursor:pointer}
+.add-btn:hover{background:#000;color:#d4af37}
+
+/* RELATED */
+.related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem}
+.related-card{box-shadow:0 6px 20px rgba(0,0,0,.12);border-radius:16px;overflow:hidden}
+.related-card img{width:100%;height:180px;object-fit:cover}
+.related-info{text-align:center;padding:1rem}
+
+/* CART */
+.cart-container{max-width:900px;margin:auto;padding:3rem 5%}
+.cart-item{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:1rem 0}
+.remove-btn{background:red;color:#fff;border:none;padding:.4rem 1rem;border-radius:20px}
+.checkout-btn{margin-top:2rem;background:#000;color:#d4af37;padding:1rem;border:none;border-radius:30px;width:100%}
+
+/* CHECKOUT */
+.checkout-box,.feedback-box{max-width:500px;margin:auto;background:#fff;padding:2rem;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+.checkout-box input,select,
+.feedback-box input,textarea{width:100%;padding:.8rem;margin-bottom:1rem;border-radius:10px;border:2px solid #ddd}
+textarea{resize:none;height:120px}
+.success-msg{text-align:center;color:green;font-weight:bold}
+
+/* FOOTER */
+footer{background:#000;color:#fff;padding:2rem;text-align:center;margin-top:4rem}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="container">
+<a class="logo" href="#" onclick="loadPage('home')">✨ Bejeweled Boutique</a>
+<ul>
+<li><a href="#" onclick="loadPage('home')">Home</a></li>
+<li><a href="#" onclick="loadPage('accessories')">Accessories</a></li>
+<li><a href="#" onclick="loadPage('cart')">Cart <span class="cart-badge" id="cartBadge">0</span></a></li>
+<li><a href="#" onclick="loadPage('feedback')">Feedback</a></li>
+</ul>
+</div>
+</nav>
+
+<div id="mainContent"></div>
+
+<footer>✨ Bejeweled Boutique © 2025</footer>
+
+<script>
+const products={
+featured:[
+{id:1,name:"Gold Ring",price:7,image:"https://d25g9z9s77rn4i.cloudfront.net/uploads/product/1112/1760364452_5f6208d2b7441edafec1.jpg"},
+{id:2,name:"Diamond Earrings",price:10.99,image:"https://d25g9z9s77rn4i.cloudfront.net/uploads/product/955/1680011957_ad590ef646ccc6bafdb2.jpg"},
+{id:3,name:"Pearl Bracelet",price:12,image:"https://www.helloadorn.com/cdn/shop/files/pearlbracelet-claire-1.jpg?v=1762269149"},
+{id:4,name:"Gold Necklace",price:9.99,image:"https://rubans.in/cdn/shop/files/rubans-22k-gold-plated-green-stone-gold-beaded-peacock-design-traditional-necklace-set-jewellery-set-37789759832238.jpg?v=1734046471"}
+],
+accessories:[
+{id:5,name:"Silver Bangles",price:20.99,image:"https://imagescdn.jaypore.com/img/app/product/3/39586294-11482287.jpg?w=500&auto=format"},
+{id:6,name:"Ruby Ring",price:15,image:"https://lilyarkwright.com/cdn/shop/articles/Delilah_2.01ct_Round_Ruby_18k_Yellow_Gold_Shoulder_Set_Engagement_Ring_Lily_Arkwright_2_1.jpg?v=1715855628"},
+{id:7,name:"Gold Chain",price:27,image:"https://i.etsystatic.com/22152147/r/il/c87436/3061277503/il_300x300.3061277503_ep2x.jpg"}
+]
+};
+
+const relatedProducts={
+1:[products.featured[1],products.accessories[1]],
+2:[products.featured[0],products.featured[3]],
+3:[products.accessories[2],products.accessories[0]]
+};
+
+let cart=JSON.parse(localStorage.getItem("cart"))||[];
+let currentProducts=[];
+
+function updateBadge(){cartBadge.innerText=cart.length}
+
+function addToCart(p){
+cart.push(p);
+localStorage.setItem("cart",JSON.stringify(cart));
+updateBadge();
+alert("Added to cart");
+}
+
+function renderProducts(list){
+document.querySelector(".products-grid").innerHTML=list.map(p=>`
+<div class="product-card">
+<div class="product-image"><img src="${p.image}"></div>
+<div class="product-info">
+<h3>${p.name}</h3>
+<div class="product-price">$${p.price}</div>
+<button class="add-btn" onclick='showProduct(${JSON.stringify(p)})'>View</button>
+</div>
+</div>`).join("");
+}
+
+function showProduct(p){
+let related=relatedProducts[p.id]||[];
+mainContent.innerHTML=`
+<section class="products-section">
+<h2 class="section-title">${p.name}</h2>
+
+<div class="product-card" style="max-width:300px;margin:auto">
+<div class="product-image"><img src="${p.image}"></div>
+<div class="product-info">
+<div class="product-price">$${p.price}</div>
+<button class="add-btn" onclick='addToCart(${JSON.stringify(p)})'>Add to Cart</button>
+</div>
+</div>
+
+<h2 class="section-title">Related Products</h2>
+<div class="related-grid">
+${related.map(r=>`
+<div class="related-card">
+<img src="${r.image}">
+<div class="related-info">
+<h4>${r.name}</h4>
+<p>$${r.price}</p>
+<button class="add-btn" onclick='addToCart(${JSON.stringify(r)})'>Add</button>
+</div>
+</div>`).join("")}
+</div>
+</section>`;
+}
+
+function home(){
+currentProducts=products.featured;
+return`
+<div class="hero">
+<h1>Luxury That Defines You</h1>
+<p>Premium Jewelry Collection</p>
+</div>
+<section class="products-section">
+<h2 class="section-title">Featured Collection</h2>
+<div class="products-grid"></div>
+</section>`;
+}
+
+function accessories(){
+currentProducts=products.accessories;
+return`
+<section class="products-section">
+<h2 class="section-title">Accessories</h2>
+<div class="products-grid"></div>
+</section>`;
+}
+
+function cartPage(){
+if(!cart.length)return"<h2 class='section-title'>Cart Empty</h2>";
+return`
+<div class="cart-container">
+${cart.map((i,x)=>`
+<div class="cart-item">
+<span>${i.name}</span>
+<span>$${i.price}</span>
+<button class="remove-btn" onclick="cart.splice(${x},1);saveCart()">Remove</button>
+</div>`).join("")}
+<h2>Total: $${cart.reduce((t,i)=>t+i.price,0).toFixed(2)}</h2>
+<button class="checkout-btn" onclick="loadPage('checkout')">Checkout</button>
+</div>`;
+}
+
+function checkout(){
+return`
+<section class="products-section">
+<h2 class="section-title">Checkout</h2>
+<div class="checkout-box">
+<input placeholder="Name">
+<input type="email" placeholder="Email">
+<input placeholder="Address">
+<select><option>Card</option><option>UPI</option></select>
+<button class="add-btn" onclick="placeOrder()">Place Order</button>
+</div>
+</section>`;
+}
+
+function placeOrder(){
+alert("🎉 Order Placed!");
+cart=[];saveCart();loadPage("home");
+}
+
+function feedback(){
+return`
+<section class="products-section">
+<h2 class="section-title">Feedback</h2>
+<div class="feedback-box">
+<input placeholder="Email">
+<textarea placeholder="Message"></textarea>
+<button class="add-btn">Submit</button>
+</div>
+</section>`;
+}
+
+function saveCart(){localStorage.setItem("cart",JSON.stringify(cart));updateBadge();loadPage("cart")}
+
+function loadPage(p){
+if(p==="home"){mainContent.innerHTML=home();renderProducts(currentProducts)}
+if(p==="accessories"){mainContent.innerHTML=accessories();renderProducts(currentProducts)}
+if(p==="cart"){mainContent.innerHTML=cartPage()}
+if(p==="checkout"){mainContent.innerHTML=checkout()}
+if(p==="feedback"){mainContent.innerHTML=feedback()}
+}
+
+updateBadge();
+loadPage("home");
+</script>
+
+</body>
+</html>
